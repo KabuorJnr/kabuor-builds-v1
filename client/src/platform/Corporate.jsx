@@ -20,7 +20,7 @@ export const FOUNDER = {
 const NAV = [
   { to: '/erp', label: 'Kabuor ERP' },
   { to: '/dine', label: 'Kabuor Dine' },
-  { to: '/shops', label: 'Kabuor Shops' },
+  { href: CALIBRE_URL, label: 'Kabuor Calibre' },
   { href: '/#work', label: 'Customers' },
   { href: '/#about', label: 'About' },
   { to: '/careers', label: 'Careers' },
@@ -32,7 +32,7 @@ function NavItem({ item, className, onClick, ...rest }) {
       {item.label}
     </Go>
   ) : (
-    <a href={item.href} className={className} onClick={onClick}>
+    <a href={item.href} className={className} onClick={onClick} {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
       {item.label}
     </a>
   );
