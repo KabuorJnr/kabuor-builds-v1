@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Menu, X } from 'lucide-react';
-import { DINE_URL, ERP_RAILWAY_URL, Go, tel, whatsapp } from './Site';
+import { CALIBRE_URL, DINE_URL, ERP_RAILWAY_URL, Go, tel, whatsapp } from './Site';
 import { CONTACT_EMAIL } from './contact';
 
 export const FOUNDER = {
@@ -125,6 +125,7 @@ export function Footer() {
       { to: '/erp', label: 'Kabuor ERP' },
       { to: '/dine', label: 'Kabuor Dine' },
       { to: '/shops', label: 'Kabuor Shops' },
+      { href: CALIBRE_URL, label: 'Kabuor Calibre' },
       { href: ERP_RAILWAY_URL, label: 'Sign in to Kabuor ERP' },
       { href: DINE_URL, label: 'Launch Kabuor Dine' },
       { to: '/start', label: 'Start a shop' },

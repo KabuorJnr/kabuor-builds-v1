@@ -1,7 +1,7 @@
 // Kabuor Technologies, the company (/). A visitor is deciding two things: "which of these is for me?" and "can I
 // trust these people?". The page answers in that order, in a plain corporate layout (one font, flat colour, a
 // white header with text links and one blue action, product tiles on a regular grid, a grey footer of link
-// columns): the two flagships, Kabuor ERP and Kabuor Dine, then Kabuor Shops, a guide to choosing, what they're
+// columns): the two flagships, Kabuor ERP and Kabuor Dine, then Kabuor Shops and Kabuor Calibre, a guide to choosing, what they're
 // built on, real work, a demo request, the founder and why each product exists, who we are, and a person to talk to. Styles are scoped under .ms (platform.css).
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -9,7 +9,7 @@ import { ArrowRight, BarChart3, ChevronRight, Languages, ReceiptText, Smartphone
 import { ksh } from './shared';
 import DemoRequest from './DemoRequest';
 import { SHOWCASES as COMPANY_SHOWCASES } from './showcases';
-import { DINE_URL, Go, whatsapp } from './Site';
+import { CALIBRE_URL, DINE_URL, Go, whatsapp } from './Site';
 import { BrowserShot, CorporatePage, FOUNDER, PhoneShot, SectionHead } from './Corporate';
 import WhatsAppIcon from './WhatsAppIcon';
 
@@ -28,6 +28,7 @@ const CHOOSE = [
   { need: 'I run a restaurant, café or hotel and want guests to order and pay from the table.', product: 'Kabuor Dine', to: '/dine', text: 'A QR menu on every table, kitchen screens and M-Pesa at the table.' },
   { need: 'I run a restaurant and want payroll, purchasing and full accounts too.', product: 'Start with Kabuor Dine', to: '/dine', text: 'It runs on Kabuor ERP, so moving up to the full system keeps all your data.' },
   { need: 'I want customers to find my products and order online.', product: 'Kabuor Shops', to: '/shops', text: 'Your own online shop with M-Pesa checkout, live the same day.' },
+  { need: 'I look after equipment and need to know what’s been serviced and what’s due.', product: 'Kabuor Calibre', href: CALIBRE_URL, text: 'A QR label on every machine that opens its whole service record.' },
 ];
 
 /** One product: picture on top, then status and price, name, what it does, and the two ways in. `flagship` tags it,
@@ -147,7 +148,7 @@ export default function Company({ info }) {
               />
             </div>
             <h3 className="mt-10 text-sm font-semibold tracking-wide text-[var(--ms-muted)] uppercase">Also from Kabuor</h3>
-            <div className="mt-4">
+            <div className="mt-4 grid gap-6">
               <ProductTile
                 row
                 picture={
@@ -171,6 +172,29 @@ export default function Company({ info }) {
                   </Go>
                 }
               />
+              <ProductTile
+                row
+                picture={
+                  <>
+                    <img src="/brand/calibre-equipment.webp" alt="" loading="lazy" className="absolute top-8 right-[24%] bottom-0 left-8 h-[calc(100%-2rem)] w-[calc(76%-2rem)] rounded-t-md border border-b-0 border-[var(--ms-line)] object-cover object-left-top" />
+                    <img src="/brand/calibre-scan-phone.webp" alt="" loading="lazy" className="absolute right-8 bottom-0 aspect-[9/16] w-[24%] rounded-t-xl border-[4px] border-b-0 border-[#1b1b1b] bg-[#1b1b1b] object-cover object-top" />
+                  </>
+                }
+                status="New · For hospitals, plant and software systems"
+                name="Kabuor Calibre"
+                text="Maintenance records behind a QR label. Scan a machine to see whether it can be used, who fixed it last and when it’s next due, in place of the paper book."
+                points={['Anyone can scan and report a fault, with no app or account', 'Services and calibrations become jobs when they’re due', 'Once a manager signs off a job, nobody can change the record']}
+                primary={
+                  <a href={CALIBRE_URL} target="_blank" rel="noopener noreferrer" className="ms-btn ms-btn-primary">
+                    Open Kabuor Calibre
+                  </a>
+                }
+                more={
+                  <a href={whatsapp(FOUNDER.phone, `Hi ${FOUNDER.first}, I'd like to know more about Kabuor Calibre.`)} target="_blank" rel="noopener noreferrer" className="ms-link">
+                    Ask us about it <ChevronRight className="h-4 w-4" />
+                  </a>
+                }
+              />
             </div>
           </div>
         </section>
@@ -179,15 +203,21 @@ export default function Company({ info }) {
         <section id="choose" aria-labelledby="choose-title" className="scroll-mt-20 border-y border-[var(--ms-line)] bg-[var(--ms-soft)] py-10 sm:py-12">
           <div className="container-x">
             <SectionHead id="choose-title" title="Which one is right for you?" text="Start from what you want to fix." />
-            <ul className="mt-7 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <ul className="mt-7 grid gap-6 md:grid-cols-6">
               {CHOOSE.map((c) => (
-                <li key={c.need} className="flex flex-col rounded-lg bg-white p-6 sm:p-8">
+                <li key={c.need} className="flex flex-col rounded-lg md:col-span-3 md:last:col-span-6 xl:nth-[-n+3]:col-span-2 xl:last:col-span-3 bg-white p-6 sm:p-8">
                   <p className="text-lg font-semibold leading-snug">“{c.need}”</p>
                   <p className="mt-4 text-sm font-semibold text-[var(--ms-blue)]">{c.product}</p>
                   <p className="mt-1 text-[0.9375rem] text-[var(--ms-muted)]">{c.text}</p>
-                  <Go to={c.to} className="ms-link mt-auto pt-5">
-                    See {c.product.replace('Start with ', '')} <ChevronRight className="h-4 w-4" />
-                  </Go>
+                  {c.href ? (
+                    <a href={c.href} target="_blank" rel="noopener noreferrer" className="ms-link mt-auto pt-5">
+                      See {c.product} <ChevronRight className="h-4 w-4" />
+                    </a>
+                  ) : (
+                    <Go to={c.to} className="ms-link mt-auto pt-5">
+                      See {c.product.replace('Start with ', '')} <ChevronRight className="h-4 w-4" />
+                    </Go>
+                  )}
                 </li>
               ))}
             </ul>
@@ -351,6 +381,7 @@ export default function Company({ info }) {
                   ['Kabuor ERP', 'The whole business in one place (flagship)'],
                   ['Kabuor Dine', 'QR ordering for restaurants (flagship)'],
                   ['Kabuor Shops', 'Online shops for Kenyan brands'],
+                  ['Kabuor Calibre', 'Maintenance records behind a QR label'],
                   ['Kabuor Builds', 'Websites we design and build for you'],
                 ].map(([t, d]) => (
                   <div key={t}>

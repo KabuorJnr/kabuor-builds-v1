@@ -44,6 +44,9 @@ export const DINE_URL = resolveDeployUrl(
   'https://dine.kabuor-technologies.company'
 );
 
+// Kabuor Calibre runs as its own product too (repository kabuor-calibre), on Vercel.
+export const CALIBRE_URL = 'https://calibre.kabuor-technologies.company';
+
 export const ERP_RAILWAY_URL = resolveDeployUrl(
   import.meta.env.VITE_ERP_URL ?? import.meta.env.VITE_ERP_RAILWAY_URL,
   'https://erp.kabuor-technologies.company'
